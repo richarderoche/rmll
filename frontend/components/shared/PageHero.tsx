@@ -34,8 +34,11 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
   const stageRef = useRef<HTMLDivElement>(null)
   const {width: winW, height: winH} = useWindowSize(250)
   const setPauseLenis = useStore((state) => state.setPauseLenis)
-  const bumpHeroPinEpoch = useStore((state) => state.bumpHeroPinEpoch)
   const [entranceDone, setEntranceDone] = useState(false)
+
+  // Wait for a measurement once — do not depend on exact px (pin/scrollbar
+  // resize would rebuild the pin forever and spam bumpHeroPinEpoch).
+  const hasViewportSize = winW != null && winH != null
 
   // Wide desktop pin layout (both slide-left and film-strip)
   const useWidePin = Boolean(winW && winW >= 1024)
@@ -97,9 +100,10 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
   // Scroll — Film Strip: pin and morph image into the empty slot (cover via overflow + object-fit)
   useGSAP(
     () => {
-      if (!entranceDone || winW == null || winH == null) return
+      if (!entranceDone || !hasViewportSize) return
 
       const mm = gsap.matchMedia()
+      let rafId = 0
       mm.add(
         {
           isWide: '(min-width: 1024px)',
@@ -221,28 +225,34 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
             )
           }
 
-          requestAnimationFrame(() => {
+          // Rebuild Revealers after pin spacer exists so their starts are correct.
+          // matchMedia handles breakpoint flips; invalidateOnRefresh handles resize math.
+          rafId = requestAnimationFrame(() => {
             ScrollTrigger.refresh()
-            bumpHeroPinEpoch()
+            useStore.getState().bumpHeroPinEpoch()
           })
         },
       )
 
-      return () => mm.revert()
+      return () => {
+        cancelAnimationFrame(rafId)
+        mm.revert()
+      }
     },
     {
       scope: ref,
       revertOnUpdate: true,
-      dependencies: [hero, entranceDone, winW, winH, bumpHeroPinEpoch],
+      dependencies: [hero, entranceDone, hasViewportSize],
     },
   )
 
   // Scroll - Slide Left
   useGSAP(
     () => {
-      if (!entranceDone || winW == null || winH == null) return
+      if (!entranceDone || !hasViewportSize) return
 
       const mm = gsap.matchMedia()
+      let rafId = 0
       mm.add(
         {
           isWide: '(min-width: 1024px)',
@@ -349,20 +359,22 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
             introTween = children[children.length - 1] as gsap.core.Tween
           }
 
-          // Rebuild Revealers after pin spacer exists so their starts are correct
-          requestAnimationFrame(() => {
+          rafId = requestAnimationFrame(() => {
             ScrollTrigger.refresh()
-            bumpHeroPinEpoch()
+            useStore.getState().bumpHeroPinEpoch()
           })
         },
       )
 
-      return () => mm.revert()
+      return () => {
+        cancelAnimationFrame(rafId)
+        mm.revert()
+      }
     },
     {
       scope: ref,
       revertOnUpdate: true,
-      dependencies: [hero, entranceDone, winW, winH, bumpHeroPinEpoch],
+      dependencies: [hero, entranceDone, hasViewportSize],
     },
   )
 
@@ -490,7 +502,7 @@ function FilmStripPhoto({photo}: {photo?: SanityImageType}) {
             sizes="auto"
             ratio={1.5}
             maxDimension={400}
-            className="brightness-110 contrast-110"
+            className="contrast-110"
           />
           <ToneOverlays colorTone="green" />
         </div>

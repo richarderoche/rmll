@@ -1,4 +1,4 @@
-import {getRanchWeather} from '@/lib/weather/openMeteo'
+import {getRanchWeather} from '@/lib/weather/nws'
 import IconWeather from '../icons/IconWeather'
 
 export default async function WeatherAtRanch() {
@@ -15,14 +15,6 @@ export default async function WeatherAtRanch() {
         </span>
         <span>{Math.round(weather.tempF)}°</span>
       </p>
-      <a
-        href="https://open-meteo.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-8 uppercase tracking-3 text-sage-700"
-      >
-        Via open-meteo.com
-      </a>
     </div>
   )
 }

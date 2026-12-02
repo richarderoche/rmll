@@ -15,6 +15,13 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: ../sanity.schema.json
+export type StripPhotos = {
+  photo1?: Photo1
+  photo2?: Photo2
+  photo3?: Photo3
+  photo4?: Photo4
+}
+
 export type Size = {
   mobile: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
   tablet: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
@@ -74,17 +81,49 @@ export type MarkDefsFileLinkFile = {
   _type: 'file'
 }
 
-export type YAlignment = {
-  mobile: 'self-start' | 'self-center' | 'self-end'
-  tablet: 'inherit' | 'self-start' | 'self-center' | 'self-end'
-  desktop: 'inherit' | 'self-start' | 'self-center' | 'self-end'
-}
-
 export type SanityImageAssetReference = {
   _ref: string
   _type: 'reference'
   _weak?: boolean
   [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+}
+
+export type Photo1 = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "photo1.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  _type: 'image'
+}
+
+export type Photo2 = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "photo2.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  _type: 'image'
+}
+
+export type Photo3 = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "photo3.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  _type: 'image'
+}
+
+export type Photo4 = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "photo4.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  _type: 'image'
+}
+
+export type YAlignment = {
+  mobile: 'self-start' | 'self-center' | 'self-end'
+  tablet: 'inherit' | 'self-start' | 'self-center' | 'self-end'
+  desktop: 'inherit' | 'self-start' | 'self-center' | 'self-end'
 }
 
 export type TeamMemberImage = {
@@ -629,6 +668,7 @@ export type PageHero = {
   }>
   introText?: PtBasic
   filmStrip?: boolean
+  stripPhotos?: StripPhotos
 }
 
 export type HomeReference = {
@@ -1026,6 +1066,7 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | StripPhotos
   | Size
   | Start
   | ScreenVisibility
@@ -1036,8 +1077,12 @@ export type AllSanitySchemaTypes =
   | SanityFileAssetReference
   | FileLinkFile
   | MarkDefsFileLinkFile
-  | YAlignment
   | SanityImageAssetReference
+  | Photo1
+  | Photo2
+  | Photo3
+  | Photo4
+  | YAlignment
   | TeamMemberImage
   | ImageElementImage
   | BlockMarkDefsFileLinkFile

@@ -1,4 +1,4 @@
-import {WeatherCondition} from '@/lib/weather/openMeteo'
+import {WeatherCondition} from '@/lib/weather/nws'
 
 export default function IconWeather({
   condition,
