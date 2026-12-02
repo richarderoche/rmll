@@ -14,6 +14,33 @@ import SiteWidth from '../shared/SiteWidth'
 
 const SectionEventsCarousel = ({section}: {section: PbEventsCarouselSection}) => {
   const {title, events} = section
+  const eventList = (events ?? []).filter(Boolean) as EventSlideType[]
+
+  if (eventList.length === 0) return null
+
+  if (eventList.length === 1) {
+    return (
+      <SiteWidth>
+        <EventSlide event={eventList[0]} />
+        {title && (
+          <div className="flex gap-gut justify-between items-center mt-gut-50">
+            <p className="ts-h6">{title}</p>
+          </div>
+        )}
+      </SiteWidth>
+    )
+  }
+
+  return <EventsCarousel title={title} events={eventList} />
+}
+
+function EventsCarousel({
+  title,
+  events,
+}: {
+  title: PbEventsCarouselSection['title']
+  events: EventSlideType[]
+}) {
   const options: EmblaOptionsType = {
     loop: true,
     align: 'start',
@@ -47,7 +74,7 @@ const SectionEventsCarousel = ({section}: {section: PbEventsCarouselSection}) =>
       <div className="embla">
         <div className="embla__viewport overflow-hidden" ref={emblaRef}>
           <div className="embla__container flex -ml-gut touch-pan-y touch-pinch-zoom select-none cursor-grab active:cursor-grabbing">
-            {events?.map((event: EventSlideType) => (
+            {events.map((event) => (
               <div
                 key={event._id}
                 className="embla__slide grow-0 shrink-0 basis-full min-w-0 pl-gut"

@@ -6,9 +6,15 @@ import ImageBasic from '../shared/ImageBasic'
 
 export type EventCardEvent = NonNullable<NonNullable<PbEventsFeedSection['events']>[number]>
 
-export default function EventCard({event}: {event: EventCardEvent}) {
+export default function EventCard({
+  event,
+  isPast = false,
+}: {
+  event: EventCardEvent
+  isPast?: boolean
+}) {
   const {_id, link} = event
-  const hasLink = Boolean(link && link.linkType && link.path)
+  const hasLink = !isPast && Boolean(link && link.linkType && link.path)
   const href = hasLink && (link?.linkType === 'sitePage' ? `/${link?.path}` : link?.path)
   const contentWrapClasses = 'max-md:pt-gut-50 md:p-gut-33'
   return (
@@ -24,27 +30,39 @@ export default function EventCard({event}: {event: EventCardEvent}) {
           rel={link?.linkType === 'externalLink' ? 'noopener noreferrer' : undefined}
           aria-label={`View event ${event.title}`}
         >
-          <EventCardContent event={event} hasLink={hasLink} />
+          <EventCardContent event={event} hasLink={hasLink} isPast={isPast} />
           <div className="max-md:hidden bg-bg-subtle absolute inset-0 -z-1 corner opacity-0 scale-x-99 scale-y-90 group-hover:opacity-100 group-hover:scale-100 transition-all ease-gleasing duration-400 pointer-events-none"></div>
         </Link>
       ) : (
         <div className={cn(contentWrapClasses)}>
-          <EventCardContent event={event} hasLink={hasLink} />
+          <EventCardContent event={event} hasLink={hasLink} isPast={isPast} />
         </div>
       )}
     </div>
   )
 }
 
-function EventCardContent({event, hasLink}: {event: EventCardEvent; hasLink: boolean}) {
+function EventCardContent({
+  event,
+  hasLink,
+  isPast,
+}: {
+  event: EventCardEvent
+  hasLink: boolean
+  isPast: boolean
+}) {
   const {title, subtitle, date, tags, locations, btnText, thumbnailMain, thumbnailBook} = event
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-gut-50 md:gap-gut">
       <div className="md:col-span-8 lg:col-span-9 max-md:px-gut-50">
         <div className="max-md:flex max-md:justify-between md:grid md:grid-cols-8 lg:grid-cols-9 items-center gap-gut mb-gut-50">
           <p className="ts-h5 md:col-span-2 lg:col-span-3">
-            <span className="lg:hidden">{formatDate(date).short}</span>
-            <span className="max-lg:hidden">{formatDate(date).long}</span>
+            <span className="lg:hidden">
+              {isPast ? formatDate(date).past : formatDate(date).short}
+            </span>
+            <span className="max-lg:hidden">
+              {isPast ? formatDate(date).past : formatDate(date).long}
+            </span>
           </p>
           <div className="md:col-span-6 lg:col-span-5 flex flex-row gap-gut-25">
             {locations &&
@@ -67,7 +85,7 @@ function EventCardContent({event, hasLink}: {event: EventCardEvent; hasLink: boo
         </div>
         <div className="grid grid-cols-8 lg:grid-cols-9 gap-gut-50 md:gap-gut">
           {thumbnailMain && (
-            <div className="md:hidden col-span-3">
+            <div className={cn('md:hidden', isPast ? 'col-span-2' : 'col-span-3')}>
               <ImageBasic
                 image={thumbnailMain}
                 alt={thumbnailMain.alt || title}
@@ -78,7 +96,7 @@ function EventCardContent({event, hasLink}: {event: EventCardEvent; hasLink: boo
             </div>
           )}
           <div className="max-md:hidden md:col-span-2 lg:col-span-3">
-            {thumbnailBook && (
+            {thumbnailBook && !isPast && (
               <div className="md:max-w-55 lg:max-w-70">
                 <ImageBasic
                   image={thumbnailBook}
@@ -90,16 +108,16 @@ function EventCardContent({event, hasLink}: {event: EventCardEvent; hasLink: boo
             )}
           </div>
           <div className="col-span-6 md:col-span-6 lg:col-span-5 text-balance max-md:self-center">
-            <span className="md:hidden ts-p-lg">{title}</span>
-            <span className="max-md:hidden ts-h3 ">{title}</span>
-            {subtitle && (
+            <span className={cn('md:hidden', isPast ? 'ts-p-lg' : 'ts-p-lg')}>{title}</span>
+            <span className={cn('max-md:hidden', isPast ? 'ts-h4' : 'ts-h3')}>{title}</span>
+            {subtitle && !isPast && (
               <p className="ts-p-sm max-md:hidden text-pretty max-w-max-ch mt-em">{subtitle}</p>
             )}
           </div>
           {(subtitle || thumbnailBook) && (
             <div className="md:hidden col-span-9 flex flex-row gap-gut-50">
-              {subtitle && <p className="ts-p-sm text-pretty flex-1">{subtitle}</p>}
-              {thumbnailBook && (
+              {subtitle && !isPast && <p className="ts-p-sm text-pretty flex-1">{subtitle}</p>}
+              {thumbnailBook && !isPast && (
                 <div className="w-50">
                   <ImageBasic
                     image={thumbnailBook}
@@ -113,7 +131,7 @@ function EventCardContent({event, hasLink}: {event: EventCardEvent; hasLink: boo
           )}
         </div>
       </div>
-      <div className="md:col-span-4 lg:col-span-3">
+      <div className={cn(isPast ? 'md:col-span-3 lg:col-span-2' : 'md:col-span-4 lg:col-span-3')}>
         {thumbnailMain && (
           <div className="max-md:hidden">
             <ImageBasic
@@ -150,6 +168,10 @@ export function formatDate(date: string) {
     short: parsed.toLocaleDateString('en-US', {
       month: 'short',
       day: 'numeric',
+    }),
+    past: parsed.toLocaleDateString('en-US', {
+      month: 'short',
+      year: 'numeric',
     }),
   }
 }

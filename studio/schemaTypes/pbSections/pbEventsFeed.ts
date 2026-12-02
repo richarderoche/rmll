@@ -1,5 +1,6 @@
 import {CalendarDays} from 'lucide-react'
 import {defineField, defineType} from 'sanity'
+import {capitalize} from '../../lib/utils'
 
 export default defineType({
   title: 'Events Feed',
@@ -47,9 +48,16 @@ export default defineType({
     }),
   ],
   preview: {
-    prepare() {
+    select: {
+      titleText: 'title',
+      listingType: 'listingType',
+    },
+    prepare({titleText, listingType}) {
+      const title = titleText ? `Events Feed: ${titleText}` : 'Events Feed'
+      const subtitle = capitalize(listingType)
       return {
-        title: 'Events Feed',
+        title: title,
+        subtitle: subtitle,
         media: CalendarDays,
       }
     },

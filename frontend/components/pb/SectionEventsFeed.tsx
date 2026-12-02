@@ -30,18 +30,17 @@ export default function SectionEventsFeed({section}: {section: PbEventsFeedSecti
 }
 
 function SectionEventsFeedInner({section}: {section: PbEventsFeedSection}) {
-  const {title, events, showMoreQty} = section
+  const {title, events, showMoreQty, listingType} = section
   const pageSize = showMoreQty ?? 5
   const hasEvents = Boolean(events?.length)
+  const showFilters = (events?.length ?? 0) >= 2
+  const isPast = listingType === 'past'
 
   const allLocations = useMemo(
     () => (events?.length ? getSelectOptions(events, 'locations') : []),
     [events],
   )
-  const allTags = useMemo(
-    () => (events?.length ? getSelectOptions(events, 'tags') : []),
-    [events],
-  )
+  const allTags = useMemo(() => (events?.length ? getSelectOptions(events, 'tags') : []), [events])
 
   const searchParams = useSearchParams()
   const pathname = usePathname()
@@ -80,8 +79,7 @@ function SectionEventsFeedInner({section}: {section: PbEventsFeedSection}) {
   )
 
   const filteredEvents = useMemo(
-    () =>
-      events?.filter((event) => eventMatchesFilters(event, locationSlug, tagSlug)) ?? [],
+    () => events?.filter((event) => eventMatchesFilters(event, locationSlug, tagSlug)) ?? [],
     [events, locationSlug, tagSlug],
   )
 
@@ -181,52 +179,52 @@ function SectionEventsFeedInner({section}: {section: PbEventsFeedSection}) {
   return (
     <SiteWidth className="py-gut-50">
       <SiteGrid className="items-center gap-y-gut-66 md:px-gut-33">
-        <div className="col-span-12 md:col-span-5 lg:col-span-6">
+        <div className={showFilters ? 'col-span-12 md:col-span-5 lg:col-span-6' : 'col-span-12'}>
           <span className="ts-h1 md:hidden">{title}</span>
           <span className="ts-h2 max-md:hidden">{title}</span>
         </div>
-        <div className="col-span-12 md:col-span-7 lg:col-span-6 grid grid-cols-2 gap-gut">
-          <div>
-            <SelectComponent
-              colorClasses="bg-sage-900 text-bg"
-              label="Location"
-              value={optionForSlug(locationSlug, allLocations)}
-              onValueChange={handleLocationChange}
-              options={allLocations}
-              includeAllOption
-            />
+        {showFilters && (
+          <div className="col-span-12 md:col-span-7 lg:col-span-6 grid grid-cols-2 gap-gut">
+            <div>
+              <SelectComponent
+                colorClasses="bg-sage-900 text-bg"
+                label="Location"
+                value={optionForSlug(locationSlug, allLocations)}
+                onValueChange={handleLocationChange}
+                options={allLocations}
+                includeAllOption
+              />
+            </div>
+            <div>
+              <SelectComponent
+                colorClasses="bg-sage-800 text-bg"
+                label="Event Type"
+                value={optionForSlug(tagSlug, allTags)}
+                onValueChange={handleTagChange}
+                options={allTags}
+                includeAllOption
+              />
+            </div>
           </div>
-          <div>
-            <SelectComponent
-              colorClasses="bg-sage-800 text-bg"
-              label="Event Type"
-              value={optionForSlug(tagSlug, allTags)}
-              onValueChange={handleTagChange}
-              options={allTags}
-              includeAllOption
-            />
-          </div>
-        </div>
+        )}
       </SiteGrid>
       <div ref={feedRef} className="flex flex-col mt-gut md:mt-gut-75 max-md:gap-gut-50">
         {displayEvents.map((event) => (
-          <EventCard key={event._id} event={event} />
+          <EventCard key={event._id} event={event} isPast={isPast} />
         ))}
       </div>
       {hiddenCount > 0 && (
         <div className="flex items-baseline gap-gut mt-gut justify-between md:grid md:grid-cols-12 md:px-gut-33">
-          <div className="md:col-span-2 lg:col-span-3">
+          <div className="md:col-span-3 max-lg:order-2 lg:col-span-3">
             <p className="ts-h6">
               + {hiddenCount} More {hiddenCount === 1 ? 'event' : 'events'}
             </p>
           </div>
-          <div className="md:col-span-9">
+          <div className="md:col-span-8">
             <button
               type="button"
               className="ts-h4 nice-underline text-sage-700 hover:nice-underline-dotted hover:text-sage-900"
-              onClick={() =>
-                setVisibleState({filterKey, count: visibleCount + pageSize})
-              }
+              onClick={() => setVisibleState({filterKey, count: visibleCount + pageSize})}
             >
               Show More
             </button>
