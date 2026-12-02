@@ -396,10 +396,10 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
             >
               <SiteWidth className="h-full">
                 <SiteGrid className="h-full">
-                  <div className="col-span-6 grid h-full grid-cols-1 grid-rows-5 gap-4">
+                  <div className="col-span-6 flex h-full flex-col items-end gap-4">
                     <FilmStripPhoto photo={stripPhotos?.photo1} />
                     <FilmStripPhoto photo={stripPhotos?.photo2} />
-                    <div className="gs-film-strip-slot min-h-0 h-full w-auto aspect-3/2 justify-self-end"></div>
+                    <div className="gs-film-strip-slot relative min-h-0 w-auto flex-1 aspect-3/2"></div>
                     <FilmStripPhoto photo={stripPhotos?.photo3} />
                     <FilmStripPhoto photo={stripPhotos?.photo4} />
                   </div>
@@ -407,7 +407,6 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
               </SiteWidth>
             </div>
           )}
-          {/* Absolute on wide pin so morphing width/height doesn't collapse the film-strip parent */}
           <div
             className={cn(
               'gs-image-wrapper relative z-10 w-full h-screen overflow-hidden',
@@ -491,18 +490,17 @@ export default function PageHero({enableHero, hero}: {enableHero: boolean; hero:
 
 function FilmStripPhoto({photo}: {photo?: SanityImageType}) {
   return (
-    <div
-      className={cn('min-h-0 h-full w-auto aspect-3/2 justify-self-end', !photo && 'bg-sage-200')}
-    >
+    <div className={cn('relative min-h-0 w-auto flex-1 aspect-3/2', !photo && 'bg-sage-200')}>
       {photo && (
-        <div className="relative group">
+        <div className="absolute inset-0 overflow-hidden">
           <ImageBasic
             image={photo as SanityImageType}
             alt="film strip negative"
             sizes="auto"
             ratio={1.5}
+            fitTo="manual"
             maxDimension={400}
-            className="contrast-110"
+            className="contrast-110 h-full w-full"
           />
           <ToneOverlays colorTone="green" />
         </div>
