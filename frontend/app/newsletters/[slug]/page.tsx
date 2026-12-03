@@ -89,7 +89,7 @@ export default async function NewsletterSlugRoute(props: PageProps<'/newsletters
 
   return (
     <PageWrapper className="pt-section">
-      <SiteWidth className="">
+      <SiteWidth className="mt-header-2 lg:mt-header">
         <SiteGrid className="relative">
           <NewsletterHero
             edition={edition ?? ''}

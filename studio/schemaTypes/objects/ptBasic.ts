@@ -1,9 +1,9 @@
 import DocumentPdfIcon from '@sanity/icons/DocumentPdf'
 import DocumentSheetIcon from '@sanity/icons/DocumentSheet'
 import {defineField, defineType} from 'sanity'
-import {ptStyles} from './ptBlockStyles'
+import {ptLists, ptStyles} from './ptBlockStyles'
 
-export {ptStyles}
+export {ptLists, ptStyles}
 
 export default defineType({
   name: 'ptBasic',
@@ -64,6 +64,7 @@ export default defineType({
         ],
       },
       styles: ptStyles,
+      lists: ptLists,
     },
   ],
 })

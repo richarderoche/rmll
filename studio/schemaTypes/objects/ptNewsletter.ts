@@ -1,7 +1,7 @@
 import DocumentPdfIcon from '@sanity/icons/DocumentPdf'
 import DocumentSheetIcon from '@sanity/icons/DocumentSheet'
 import {defineField, defineType} from 'sanity'
-import {ptStyles} from './ptBasic'
+import {ptLists, ptStyles} from './ptBasic'
 
 export default defineType({
   name: 'ptNewsletter',
@@ -10,6 +10,7 @@ export default defineType({
   of: [
     {type: 'pbBlockImage'},
     {type: 'ptDivider'},
+    {type: 'button'},
     {
       type: 'block',
       marks: {
@@ -64,6 +65,7 @@ export default defineType({
         ],
       },
       styles: ptStyles,
+      lists: ptLists,
     },
   ],
 })

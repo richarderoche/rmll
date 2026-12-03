@@ -1691,6 +1691,21 @@
           {
             "type": "object",
             "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "button"
+            }
+          },
+          {
+            "type": "object",
+            "attributes": {
               "children": {
                 "type": "objectAttribute",
                 "value": {
@@ -1803,6 +1818,10 @@
                     {
                       "type": "string",
                       "value": "number"
+                    },
+                    {
+                      "type": "string",
+                      "value": "fancy"
                     }
                   ]
                 },
@@ -2237,6 +2256,10 @@
                 {
                   "type": "string",
                   "value": "number"
+                },
+                {
+                  "type": "string",
+                  "value": "fancy"
                 }
               ]
             },

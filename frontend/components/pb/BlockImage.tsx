@@ -35,7 +35,7 @@ export default function BlockImage({block, trueSizes}: {block: PbBlockImage; tru
         />
         <ToneOverlays colorTone={block.colorTone} />
       </div>
-      {caption && <div className="ts-p-sm text-pretty text-body-subtle mt-gut-50">{caption}</div>}
+      {caption && <div className="ts-p-xs text-pretty mt-em">{caption}</div>}
     </>
   )
 }

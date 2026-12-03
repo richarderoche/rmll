@@ -1,16 +1,14 @@
 import {getFileAsset} from '@sanity/asset-utils'
-import {
-  PortableText,
-  type PortableTextComponents,
-  type PortableTextProps,
-} from 'next-sanity'
+import {PortableText, type PortableTextComponents, type PortableTextProps} from 'next-sanity'
 import Link from 'next/link'
 
+import {BlockButton, type BlockButtonType} from '@/components/pb/BlockButtons'
 import BlockImage from '@/components/pb/BlockImage'
 import {imgSizesFormat} from '@/lib/utils'
 import type {PbBlockImage} from '@/sanity.types'
 import {dataset, projectId} from '@/sanity/lib/api'
 import {resolveHref} from '@/sanity/lib/utils'
+import IconArrowRight from '../icons/IconArrowRight'
 
 const defaultInlineImageSizes = imgSizesFormat(100, 80, 66)
 
@@ -97,12 +95,32 @@ export function CustomPortableText({
         )
       },
     },
+    list: {
+      fancy: ({children}) => <ul className="py-[.5em]">{children}</ul>,
+    },
     listItem: ({children, value}) => {
       const style = value?.style ?? undefined
+      if (value?.listItem === 'fancy') {
+        return (
+          <li className={`py-[.5em] not-prose ts-${style} text-balance flex items-baseline gap-em`}>
+            <IconArrowRight className="size-em relative top-[.125em] text-sage-700" />
+            <span className="flex-1">{children}</span>
+          </li>
+        )
+      }
       return <li className={`ts-${style} text-balance`}>{children}</li>
     },
     types: {
-      pbBlockImage: ({value}) => <BlockImage block={value as PbBlockImage} trueSizes={trueSizes} />,
+      pbBlockImage: ({value}) => (
+        <div className="img-block">
+          <BlockImage block={value as PbBlockImage} trueSizes={trueSizes} />
+        </div>
+      ),
+      button: ({value}) => (
+        <div className="not-prose my-[1.5em]">
+          <BlockButton btn={value as BlockButtonType} />
+        </div>
+      ),
       ptDivider: () => (
         <div className="h-2 w-full my-[1.5em] border-b-2 border-divider border-dotted" />
       ),

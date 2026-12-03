@@ -1,6 +1,12 @@
+import ArrowRightIcon from '@sanity/icons/ArrowRight'
 import {Text} from '@sanity/ui'
 import type {CSSProperties, ReactNode} from 'react'
-import type {BlockStyleDefinition, BlockStyleProps} from 'sanity'
+import type {
+  BlockListDefinition,
+  BlockListItemProps,
+  BlockStyleDefinition,
+  BlockStyleProps,
+} from 'sanity'
 
 const SERIF: CSSProperties['fontFamily'] = 'Georgia, "Times New Roman", serif'
 /** Serif-ish mono / typewriter fallbacks (GT Canon Mono on the site). */
@@ -19,7 +25,7 @@ function createStylePreview(style: CSSProperties) {
 }
 
 const stylePreviewComponents: Record<string, (props: BlockStyleProps) => ReactNode> = {
-  h1: createStylePreview({
+  'h1': createStylePreview({
     fontFamily: SANS,
     fontSize: '1.75rem',
     fontWeight: 700,
@@ -27,7 +33,7 @@ const stylePreviewComponents: Record<string, (props: BlockStyleProps) => ReactNo
     textTransform: 'uppercase',
     letterSpacing: '0.02em',
   }),
-  h2: createStylePreview({
+  'h2': createStylePreview({
     fontFamily: SANS,
     fontSize: '1.375rem',
     fontWeight: 700,
@@ -41,13 +47,13 @@ const stylePreviewComponents: Record<string, (props: BlockStyleProps) => ReactNo
     fontWeight: 700,
     lineHeight: 1.2,
   }),
-  h3: createStylePreview({
+  'h3': createStylePreview({
     fontFamily: SERIF,
     fontSize: '1.25rem',
     fontWeight: 700,
     lineHeight: 1.2,
   }),
-  h4: createStylePreview({
+  'h4': createStylePreview({
     fontFamily: SERIF,
     fontSize: '1.125rem',
     fontWeight: 700,
@@ -68,12 +74,12 @@ const stylePreviewComponents: Record<string, (props: BlockStyleProps) => ReactNo
     fontSize: '0.75rem',
     lineHeight: 1.45,
   }),
-  h5: createStylePreview({
+  'h5': createStylePreview({
     fontFamily: SERIF_MONO,
     fontSize: '0.8125rem',
     lineHeight: 1.2,
   }),
-  h6: createStylePreview({
+  'h6': createStylePreview({
     fontFamily: SANS,
     fontSize: '0.6875rem',
     lineHeight: 1.2,
@@ -107,3 +113,41 @@ export const ptStyles: BlockStyleDefinition[] = ptStyleDefinitions.map((style) =
     component: stylePreviewComponents[style.value],
   }
 })
+
+/** Studio-only preview for fancy list items (does not affect the frontend). */
+function FancyListItem(props: BlockListItemProps) {
+  return (
+    <span
+      style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        columnGap: '0.4rem',
+        // Default list blocks use paddingY: 2 (~8px). Extra 8px each side ≈ double gap.
+        paddingBlock: '0.5rem',
+        marginLeft: '-1.5rem',
+      }}
+    >
+      <span
+        contentEditable={false}
+        style={{
+          flex: '0 0 1.1rem',
+          textAlign: 'right',
+          userSelect: 'none',
+          lineHeight: 1,
+          // Optical align with first-line cap height (Sanity bullets use a similar nudge).
+          position: 'relative',
+          top: '-0.125em',
+        }}
+      >
+        →
+      </span>
+      <span style={{flex: '1 1 auto', minWidth: 0}}>{props.children}</span>
+    </span>
+  )
+}
+
+export const ptLists: BlockListDefinition[] = [
+  {title: 'Bulleted list', value: 'bullet'},
+  {title: 'Numbered list', value: 'number'},
+  {title: 'Fancy List', value: 'fancy', icon: ArrowRightIcon, component: FancyListItem},
+]

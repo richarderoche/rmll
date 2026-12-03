@@ -245,6 +245,9 @@ export type PtNewsletter = Array<
   | ({
       _key: string
     } & PtDivider)
+  | ({
+      _key: string
+    } & Button)
   | {
       children?: Array<{
         marks?: Array<string>
@@ -254,7 +257,7 @@ export type PtNewsletter = Array<
       }>
       style?:
         'normal' | 'h1' | 'h2' | 'h2-serif' | 'h3' | 'h4' | 'p-lg' | 'p-sm' | 'p-xs' | 'h5' | 'h6'
-      listItem?: 'bullet' | 'number'
+      listItem?: 'bullet' | 'number' | 'fancy'
       markDefs?: Array<
         | {
             href?: string
@@ -313,7 +316,7 @@ export type PtBasic = Array<{
     _key: string
   }>
   style?: 'normal' | 'h1' | 'h2' | 'h2-serif' | 'h3' | 'h4' | 'p-lg' | 'p-sm' | 'p-xs' | 'h5' | 'h6'
-  listItem?: 'bullet' | 'number'
+  listItem?: 'bullet' | 'number' | 'fancy'
   markDefs?: Array<
     | {
         href?: string
@@ -1573,7 +1576,7 @@ export type HomePageQueryResult = {
                         | 'p-lg'
                         | 'p-sm'
                         | 'p-xs'
-                      listItem?: 'bullet' | 'number'
+                      listItem?: 'bullet' | 'fancy' | 'number'
                       markDefs: Array<
                         | {
                             file?: BlockMarkDefsFileLinkFile
@@ -1596,6 +1599,21 @@ export type HomePageQueryResult = {
                       level?: number
                       _type: 'block'
                       _key: string
+                    }
+                  | {
+                      _key: string
+                      _type: 'button'
+                      linkType?: 'donate' | 'externalLink' | 'file' | 'sitePage' | 'subscribe'
+                      sitePage?: NavPage
+                      externalLink?: NavExternal
+                      fileLink?: FileLink
+                      donateNote?: Note
+                      donateText?: string
+                      subscribeNote?: Note
+                      subscribeText?: string
+                      style?: 'fill' | 'outline' | 'underline'
+                      width?: 'fit' | 'full'
+                      markDefs: null
                     }
                   | {
                       _key: string
@@ -1966,7 +1984,7 @@ export type HomePageQueryResult = {
                       | 'p-lg'
                       | 'p-sm'
                       | 'p-xs'
-                    listItem?: 'bullet' | 'number'
+                    listItem?: 'bullet' | 'fancy' | 'number'
                     markDefs: Array<
                       | {
                           file?: BlockMarkDefsFileLinkFile
@@ -1989,6 +2007,21 @@ export type HomePageQueryResult = {
                     level?: number
                     _type: 'block'
                     _key: string
+                  }
+                | {
+                    _key: string
+                    _type: 'button'
+                    linkType?: 'donate' | 'externalLink' | 'file' | 'sitePage' | 'subscribe'
+                    sitePage?: NavPage
+                    externalLink?: NavExternal
+                    fileLink?: FileLink
+                    donateNote?: Note
+                    donateText?: string
+                    subscribeNote?: Note
+                    subscribeText?: string
+                    style?: 'fill' | 'outline' | 'underline'
+                    width?: 'fit' | 'full'
+                    markDefs: null
                   }
                 | {
                     _key: string
@@ -2510,7 +2543,7 @@ export type PagesBySlugQueryResult = {
                         | 'p-lg'
                         | 'p-sm'
                         | 'p-xs'
-                      listItem?: 'bullet' | 'number'
+                      listItem?: 'bullet' | 'fancy' | 'number'
                       markDefs: Array<
                         | {
                             file?: BlockMarkDefsFileLinkFile
@@ -2533,6 +2566,21 @@ export type PagesBySlugQueryResult = {
                       level?: number
                       _type: 'block'
                       _key: string
+                    }
+                  | {
+                      _key: string
+                      _type: 'button'
+                      linkType?: 'donate' | 'externalLink' | 'file' | 'sitePage' | 'subscribe'
+                      sitePage?: NavPage
+                      externalLink?: NavExternal
+                      fileLink?: FileLink
+                      donateNote?: Note
+                      donateText?: string
+                      subscribeNote?: Note
+                      subscribeText?: string
+                      style?: 'fill' | 'outline' | 'underline'
+                      width?: 'fit' | 'full'
+                      markDefs: null
                     }
                   | {
                       _key: string
@@ -2903,7 +2951,7 @@ export type PagesBySlugQueryResult = {
                       | 'p-lg'
                       | 'p-sm'
                       | 'p-xs'
-                    listItem?: 'bullet' | 'number'
+                    listItem?: 'bullet' | 'fancy' | 'number'
                     markDefs: Array<
                       | {
                           file?: BlockMarkDefsFileLinkFile
@@ -2926,6 +2974,21 @@ export type PagesBySlugQueryResult = {
                     level?: number
                     _type: 'block'
                     _key: string
+                  }
+                | {
+                    _key: string
+                    _type: 'button'
+                    linkType?: 'donate' | 'externalLink' | 'file' | 'sitePage' | 'subscribe'
+                    sitePage?: NavPage
+                    externalLink?: NavExternal
+                    fileLink?: FileLink
+                    donateNote?: Note
+                    donateText?: string
+                    subscribeNote?: Note
+                    subscribeText?: string
+                    style?: 'fill' | 'outline' | 'underline'
+                    width?: 'fit' | 'full'
+                    markDefs: null
                   }
                 | {
                     _key: string
@@ -3351,7 +3414,7 @@ export type NewsletterBySlugQueryResult = {
                 | 'p-lg'
                 | 'p-sm'
                 | 'p-xs'
-              listItem?: 'bullet' | 'number'
+              listItem?: 'bullet' | 'fancy' | 'number'
               markDefs: Array<
                 | {
                     file?: BlockMarkDefsFileLinkFile
@@ -3374,6 +3437,21 @@ export type NewsletterBySlugQueryResult = {
               level?: number
               _type: 'block'
               _key: string
+            }
+          | {
+              _key: string
+              _type: 'button'
+              linkType?: 'donate' | 'externalLink' | 'file' | 'sitePage' | 'subscribe'
+              sitePage?: NavPage
+              externalLink?: NavExternal
+              fileLink?: FileLink
+              donateNote?: Note
+              donateText?: string
+              subscribeNote?: Note
+              subscribeText?: string
+              style?: 'fill' | 'outline' | 'underline'
+              width?: 'fit' | 'full'
+              markDefs: null
             }
           | {
               _key: string

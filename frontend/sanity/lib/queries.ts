@@ -34,18 +34,6 @@ const link = `
   )
 `
 
-const portableText = `
-  ...,
-  markDefs[]{
-    ...,
-    _type == "internalLink" => {
-      ...,
-      "slug": reference->slug,
-      "type": reference->_type
-    }
-  }
-`
-
 const eventData = `
   _id,
   title,
@@ -97,6 +85,21 @@ const pbButton = `
       "url": ${settingsNewsletterLink}
     }
   },
+`
+
+const portableText = `
+  ...,
+  markDefs[]{
+    ...,
+    _type == "internalLink" => {
+      ...,
+      "slug": reference->slug,
+      "type": reference->_type
+    }
+  },
+  _type == "button" => {
+    ${pbButton}
+  }
 `
 
 const pbBlocks = `
