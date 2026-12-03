@@ -8,6 +8,7 @@ import {useEffect, useState} from 'react'
 import {Image as SanityImageType} from 'sanity'
 import {useAccessibility} from '../events/EventsCarouselAccessibility'
 import {DotButton, useDotButton} from '../events/EventsCarouselDotButton'
+import IconArrowRight from '../icons/IconArrowRight'
 import ImageBasic from '../shared/ImageBasic'
 import SiteWidth from '../shared/SiteWidth'
 import ToneOverlays from '../shared/ToneOverlays'
@@ -84,6 +85,14 @@ export default function SectionCarousel({
                   slide={slide}
                   isActive={slidesInView.includes(index) || index === selectedIndex}
                   priority={isFirst && index < 3}
+                  onClick={() => {
+                    if (!emblaApi) return
+                    if (index === selectedIndex) {
+                      emblaApi.goToPrev()
+                    } else {
+                      emblaApi.goTo(index)
+                    }
+                  }}
                 />
               </SanityVisualEditingPath>
             ))}
@@ -91,21 +100,41 @@ export default function SectionCarousel({
         </div>
 
         <div className="mt-gut">
-          {scrollSnaps.length > 1 && (
-            <div className="embla__dots">
-              {scrollSnaps.map((_, index) => (
-                <DotButton
-                  key={index}
-                  onClick={() => onDotButtonClick(index)}
-                  className={cn(
-                    'embla__dot',
-                    'size-10 xl:size-12 rounded-full border-sage-800 border',
-                    index === selectedIndex && 'current',
-                  )}
-                />
-              ))}
-            </div>
-          )}
+          {scrollSnaps.length > 1 &&
+            (scrollSnaps.length > 10 ? (
+              <div className="flex items-center gap-8 xl:gap-10">
+                <button
+                  type="button"
+                  onClick={() => emblaApi?.goToPrev()}
+                  aria-label="Previous slide"
+                  className="bg-bg-subtle corner p-4 size-22 flex items-center justify-center"
+                >
+                  <IconArrowRight className="rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => emblaApi?.goToNext()}
+                  aria-label="Next slide"
+                  className="bg-bg-subtle corner p-4 size-22 flex items-center justify-center"
+                >
+                  <IconArrowRight />
+                </button>
+              </div>
+            ) : (
+              <div className="embla__dots">
+                {scrollSnaps.map((_, index) => (
+                  <DotButton
+                    key={index}
+                    onClick={() => onDotButtonClick(index)}
+                    className={cn(
+                      'embla__dot',
+                      'size-10 xl:size-12 rounded-full border-sage-800 border',
+                      index === selectedIndex && 'current',
+                    )}
+                  />
+                ))}
+              </div>
+            ))}
         </div>
 
         <div className="embla__live-region visually-hidden" />
@@ -118,10 +147,12 @@ function CarouselSlide({
   slide,
   isActive,
   priority,
+  onClick,
 }: {
   slide: PbCarouselSlide
   isActive: boolean
   priority: boolean
+  onClick: () => void
 }) {
   const {getDataAttribute} = useSanityDataAttribute()
   const {yAlignment, slideBlocks, slideWidthDesktop} = slide
@@ -130,6 +161,10 @@ function CarouselSlide({
     <div
       data-sanity={getDataAttribute()}
       data-sanity-drag-disable
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest('a, button')) return
+        onClick()
+      }}
       className={`embla__slide grow-0 shrink-0 basis-10/12 md:basis-${slideWidthDesktop > 5 ? 9 : 6}/12 lg:basis-${slideWidthDesktop}/12 min-w-0 pl-gut`}
     >
       <div
