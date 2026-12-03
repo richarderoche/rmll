@@ -4,9 +4,7 @@ import {cn} from '@/lib/utils'
 import type {PbBlockTeam} from '@/sanity.types'
 import {toPlainText} from 'next-sanity'
 import {useState} from 'react'
-import {CustomPortableText} from '../shared/CustomPortableText'
 import ImageBasic from '../shared/ImageBasic'
-import RichTextWrap from '../shared/RichTextWrap'
 import TeamMemberOverlay from './TeamMemberOverlay'
 
 export default function BlockTeam({block}: {block: PbBlockTeam}) {
@@ -34,14 +32,15 @@ export default function BlockTeam({block}: {block: PbBlockTeam}) {
 
         const bioText = bio ? toPlainText(bio) : ''
         const bioTruncated = bioText.length > 250 ? bioText.slice(0, 250) + '...' : bioText
+        const bioTruncatedLg = bioText.length > 500 ? bioText.slice(0, 500) + '...' : bioText
 
         if (!name && !bio) return null
 
         return (
           <div className="@container" key={member._key}>
-            <div className="flex @max-team:items-center bg-bg-subtle corner @team:py-gut-33 h-full relative @max-team:hover:bg-olive transition-all ease-gleasing duration-400">
+            <div className="flex items-center bg-bg-subtle corner @team:py-gut-33 h-full relative @max-team:hover:bg-olive transition-all ease-gleasing duration-400">
               {image && (
-                <div className="w-1/4 @team:w-1/3 min-w-110 @team:pl-gut-33">
+                <div className="w-1/4 @team:w-1/3 min-w-110 @team:min-w-gut-500 @team:pl-gut-33">
                   <ImageBasic
                     image={image}
                     alt={name || ''}
@@ -59,11 +58,9 @@ export default function BlockTeam({block}: {block: PbBlockTeam}) {
                 {bio && (
                   <div>
                     <p className="ts-p-xs line-clamp-2 @team:hidden">{bioTruncated}</p>
-                    <RichTextWrap className="ts-p-xs @max-team:hidden">
-                      <CustomPortableText value={bio} />
-                    </RichTextWrap>
+                    <p className="ts-p-xs line-clamp-4 @max-team:hidden">{bioTruncatedLg}</p>
                     <button
-                      className="@team:hidden absolute inset-0"
+                      className="absolute inset-0"
                       onClick={() => setSelectedMemberKey(member._key)}
                     >
                       <span className="sr-only">View more</span>
