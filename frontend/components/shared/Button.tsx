@@ -5,17 +5,19 @@ import {resolveHref} from '@/sanity/lib/utils'
 import {NavItem} from '@/types'
 import IconArrowRight from '../icons/IconArrowRight'
 import IconArrowUpRight from '../icons/IconArrowUpRight'
+import IconClose from '../icons/IconClose'
 
 interface ButtonProps {
   text?: string
   path?: string
   navItem?: NavItem
-  style?: 'fill' | 'outline' | 'underline'
+  style?: 'fill' | 'popup' | 'underline'
   width?: 'fit' | 'full'
   className?: string
   download?: boolean
   onClick?: () => void
   disabled?: boolean
+  showPopup?: boolean
 }
 
 export default function Button(props: ButtonProps) {
@@ -29,6 +31,7 @@ export default function Button(props: ButtonProps) {
     download,
     onClick,
     disabled,
+    showPopup,
   } = props
   let href: string | undefined = ''
   let buttonText: string | undefined = ''
@@ -46,8 +49,11 @@ export default function Button(props: ButtonProps) {
 
   const buttonClasses = cn(
     'ts-h5 group',
+    (style === 'fill' || style === 'popup') &&
+      'flex items-center py-button-y px-button-x bg-olive border-y-2 border-transparent',
     style === 'fill' &&
       'flex items-center py-button-y px-button-x bg-olive border-y-2 border-transparent border-dotted hover:bg-transparent hover:border-divider transition-colors duration-200 ease-gleasing',
+    style === 'popup' && '',
     style === 'underline' && 'ts-h5 inline-link py-[.2em] inline-flex',
     width === 'full' && style !== 'underline' ? 'w-full' : 'w-fit',
     className,
@@ -63,7 +69,12 @@ export default function Button(props: ButtonProps) {
         download={download}
       >
         {style !== 'underline' ? (
-          <ButtonInner text={buttonText} isExternal={isExternal ?? false} />
+          <ButtonInner
+            text={buttonText}
+            isExternal={isExternal ?? false}
+            style={style}
+            showPopup={showPopup}
+          />
         ) : (
           buttonText
         )}
@@ -73,18 +84,46 @@ export default function Button(props: ButtonProps) {
 
   return (
     <button type="button" className={buttonClasses} onClick={onClick} disabled={disabled}>
-      <ButtonInner text={buttonText} isExternal={isExternal ?? false} />
+      <ButtonInner
+        text={buttonText}
+        isExternal={isExternal ?? false}
+        style={style}
+        showPopup={showPopup}
+      />
     </button>
   )
 }
 
-export function ButtonInner({text, isExternal}: {text: string; isExternal?: boolean}) {
+export function ButtonInner({
+  text,
+  isExternal,
+  style,
+  showPopup,
+}: {
+  text: string
+  isExternal?: boolean
+  style?: 'fill' | 'popup' | 'underline'
+  showPopup?: boolean
+}) {
   return (
     <span className="flex items-center justify-between gap-[.6em] w-full">
-      <span className="leading-none whitespace-nowrap center-caps group-hover:-translate-x-button-x transition-transform duration-200 ease-gleasing">
+      <span
+        className={cn(
+          'leading-none whitespace-nowrap center-caps',
+          style !== 'popup' &&
+            'group-hover:-translate-x-button-x transition-transform duration-200 ease-gleasing',
+        )}
+      >
         {text}
       </span>
-      {isExternal ? (
+      {style === 'popup' ? (
+        <IconClose
+          className={cn(
+            'size-button-icon transition-transform duration-200 ease-gleasing',
+            !showPopup && 'rotate-45',
+          )}
+        />
+      ) : isExternal ? (
         <IconArrowUpRight className="size-button-icon group-hover:translate-x-button-x transition-transform duration-200 ease-gleasing" />
       ) : (
         <IconArrowRight className="size-button-icon group-hover:translate-x-button-x transition-transform duration-200 ease-gleasing" />

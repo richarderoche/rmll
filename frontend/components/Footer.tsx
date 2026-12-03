@@ -140,8 +140,10 @@ export default function Footer({settings, weather}: FooterProps) {
                     )}
                   </div>
                   <Button
+                    style="popup"
                     text={footerPopup?.title || 'More Info'}
                     onClick={() => setShowPopup(!showPopup)}
+                    showPopup={showPopup}
                   />
                 </div>
               </div>
