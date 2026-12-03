@@ -78,6 +78,7 @@
   --spacing-section: var(--section-space);
   --spacing-button-x: 0.9em;
   --spacing-button-y: 0.7em;
+  --spacing-button-icon: 1.125em;
   --spacing-outdent: -0.03125em;
   --spacing-max-ch: 65ch;
   --spacing-header: var(--header-height);

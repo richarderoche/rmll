@@ -3,6 +3,8 @@ import Link from 'next/link'
 import {cn} from '@/lib/utils'
 import {resolveHref} from '@/sanity/lib/utils'
 import {NavItem} from '@/types'
+import IconArrowRight from '../icons/IconArrowRight'
+import IconArrowUpRight from '../icons/IconArrowUpRight'
 
 interface ButtonProps {
   text?: string
@@ -43,10 +45,9 @@ export default function Button(props: ButtonProps) {
   const isExternal = href?.startsWith('http')
 
   const buttonClasses = cn(
-    'ts-h5',
-    style !== 'underline' && `border flex items-center py-button-y px-button-x`,
-    style === 'fill' && 'bg-olive border-olive',
-    style === 'outline' && 'bg-bg',
+    'ts-h5 group',
+    style === 'fill' &&
+      'flex items-center py-button-y px-button-x bg-olive border-y-2 border-transparent border-dotted hover:bg-transparent hover:border-divider transition-colors duration-200 ease-gleasing',
     style === 'underline' && 'ts-h5 inline-link py-[.2em] inline-flex',
     width === 'full' && style !== 'underline' ? 'w-full' : 'w-fit',
     className,
@@ -61,18 +62,33 @@ export default function Button(props: ButtonProps) {
         className={buttonClasses}
         download={download}
       >
-        {style !== 'underline' ? <ButtonInner text={buttonText} /> : buttonText}
+        {style !== 'underline' ? (
+          <ButtonInner text={buttonText} isExternal={isExternal ?? false} />
+        ) : (
+          buttonText
+        )}
       </Link>
     )
   }
 
   return (
     <button type="button" className={buttonClasses} onClick={onClick} disabled={disabled}>
-      <ButtonInner text={buttonText} />
+      <ButtonInner text={buttonText} isExternal={isExternal ?? false} />
     </button>
   )
 }
 
-export function ButtonInner({text}: {text: string}) {
-  return <span className="leading-none whitespace-nowrap center-caps">{text}</span>
+export function ButtonInner({text, isExternal}: {text: string; isExternal?: boolean}) {
+  return (
+    <span className="flex items-center justify-between gap-[.6em] w-full">
+      <span className="leading-none whitespace-nowrap center-caps group-hover:-translate-x-button-x transition-transform duration-200 ease-gleasing">
+        {text}
+      </span>
+      {isExternal ? (
+        <IconArrowUpRight className="size-button-icon group-hover:translate-x-button-x transition-transform duration-200 ease-gleasing" />
+      ) : (
+        <IconArrowRight className="size-button-icon group-hover:translate-x-button-x transition-transform duration-200 ease-gleasing" />
+      )}
+    </span>
+  )
 }

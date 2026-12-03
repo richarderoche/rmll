@@ -1,7 +1,7 @@
 import {cn, imgSizesFormat} from '@/lib/utils'
 import type {PbEventsFeedSection} from '@/types'
 import Link from 'next/link'
-import Button from '../shared/Button'
+import IconArrowUpRight from '../icons/IconArrowUpRight'
 import ImageBasic from '../shared/ImageBasic'
 
 export type EventCardEvent = NonNullable<NonNullable<PbEventsFeedSection['events']>[number]>
@@ -143,7 +143,14 @@ function EventCardContent({
             />
           </div>
         )}
-        {hasLink && <Button text={btnText || 'View Event'} />}
+        {hasLink && (
+          <div className="ts-h5 py-button-y px-button-x bg-olive group-hover:bg-sage-800 group-hover:text-bg transition-colors ease-gleasing duration-400 flex items-center justify-between">
+            <span className="leading-none whitespace-nowrap center-caps">
+              {btnText || 'View Event'}
+            </span>
+            <IconArrowUpRight className="size-button-icon" />
+          </div>
+        )}
       </div>
     </div>
   )

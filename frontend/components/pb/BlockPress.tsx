@@ -4,7 +4,6 @@ import {cn} from '@/lib/utils'
 import type {PbBlockPress} from '@/sanity.types'
 import Link from 'next/link'
 import IconArrowUpRight from '../icons/IconArrowUpRight'
-import {ButtonInner} from '../shared/Button'
 import ImageBasic from '../shared/ImageBasic'
 import ToneOverlays from '../shared/ToneOverlays'
 
@@ -68,8 +67,8 @@ export default function BlockPress({block, trueSizes}: {block: PbBlockPress; tru
             />
           </div>
           <div className="ts-h5 py-button-y px-button-x bg-olive group-hover:bg-sage-800 group-hover:text-bg transition-colors ease-gleasing duration-400 flex items-center justify-between">
-            <ButtonInner text="Read More" />
-            <IconArrowUpRight className="size-18" />
+            <span className="leading-none whitespace-nowrap center-caps">Read More</span>
+            <IconArrowUpRight className="size-button-icon" />
           </div>
         </Link>
       )}

@@ -5334,10 +5334,6 @@
               },
               {
                 "type": "string",
-                "value": "outline"
-              },
-              {
-                "type": "string",
                 "value": "underline"
               }
             ]

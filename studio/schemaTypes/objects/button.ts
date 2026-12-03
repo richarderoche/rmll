@@ -105,7 +105,6 @@ export default defineType({
       options: {
         list: [
           {title: 'Solid', value: 'fill'},
-          {title: 'Outline', value: 'outline'},
           {title: 'Underline', value: 'underline'},
         ],
       },

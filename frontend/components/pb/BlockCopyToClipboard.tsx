@@ -5,7 +5,6 @@ import type {PbBlockCopyToClipboard} from '@/sanity.types'
 import {useState} from 'react'
 import IconCheck from '../icons/IconCheck'
 import IconCopy from '../icons/IconCopy'
-import {ButtonInner} from '../shared/Button'
 
 export default function BlockCopyToClipboard({block}: {block: PbBlockCopyToClipboard}) {
   const {textToCopy = ''} = block
@@ -28,15 +27,17 @@ export default function BlockCopyToClipboard({block}: {block: PbBlockCopyToClipb
       onClick={handleCopy}
       aria-label="Copy email address"
     >
-      <ButtonInner text={isCopied ? 'Copied!' : textToCopy} />
-      <div className="size-18 grid relative group">
+      <span className="leading-none whitespace-nowrap center-caps">
+        {isCopied ? 'Copied!' : textToCopy}
+      </span>
+      <div className="size-button-icon grid relative group">
         <IconCopy
-          className={cn('grid-stack transition-all', {
+          className={cn('grid-stack transition-all size-button-icon', {
             'opacity-0 scale-0': isCopied,
           })}
         />
         <IconCheck
-          className={cn('grid-stack transition-all opacity-0 scale-0', {
+          className={cn('grid-stack transition-all opacity-0 scale-0 size-button-icon', {
             'opacity-100 scale-100': isCopied,
           })}
         />

@@ -68,7 +68,7 @@ export default function SelectComponent({
             }}
           </Select.Value>
           <Select.Icon>
-            <IconCaret className="size-18" />
+            <IconCaret className="size-button-icon" />
           </Select.Icon>
         </Select.Trigger>
         <Select.Portal>
@@ -91,7 +91,7 @@ export default function SelectComponent({
                   >
                     <Select.ItemText className="col-start-1">{label}</Select.ItemText>
                     <Select.ItemIndicator className="col-start-2">
-                      <IconCheck className="size-18" />
+                      <IconCheck className="size-button-icon" />
                     </Select.ItemIndicator>
                   </Select.Item>
                 ))}
