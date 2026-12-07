@@ -5410,12 +5410,50 @@
         },
         "optional": false
       },
-      "toPath": {
+      "destinationType": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "type": "string",
+              "value": "external"
+            }
+          ]
+        },
+        "optional": false
+      },
+      "to": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "inline",
+              "name": "home.reference"
+            },
+            {
+              "type": "inline",
+              "name": "page.reference"
+            },
+            {
+              "type": "inline",
+              "name": "newsletter.reference"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "toUrl": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": false
+        "optional": true
       },
       "permanent": {
         "type": "objectAttribute",

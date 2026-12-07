@@ -10,4 +10,4 @@ export const NWS_GRID_Y = 36
 /** Nearby observation stations, nearest / high-elevation first */
 export const NWS_STATION_IDS = ['K4BM', 'KLXV', 'KAEJ', 'KANK'] as const
 
-export const NWS_USER_AGENT = '(Rocky Mountain Land Library, info@landlibrary.com)'
+export const NWS_USER_AGENT = '(Rocky Mountain Land Library, info@landlibrary.org)'

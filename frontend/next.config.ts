@@ -5,12 +5,42 @@ import {client} from './sanity/lib/client'
 
 const redirectsQuery = groq`*[
 	_type == "redirect" &&
-	!(_id in path("drafts.**"))
+	!(_id in path("drafts.**")) &&
+	defined(fromPath)
 ] {
 	'source': fromPath,
-	'destination': toPath,
+	'destination': select(
+		destinationType == "external" => toUrl,
+		destinationType == "internal" => select(
+			to->_type == "home" => "/",
+			to->_type == "page" && defined(to->slug.current) => "/" + to->slug.current,
+			to->_type == "newsletter" && defined(to->slug.current) => "/newsletters/" + to->slug.current,
+			null
+		),
+		null
+	),
 	permanent,
 }`
+
+/** WordPress dated permalinks: /YYYY, /YYYY/MM, /YYYY/MM/DD, /YYYY/MM/DD/slug… (2009–2025 only) */
+const legacyWpYear = Array.from({length: 2025 - 2009 + 1}, (_, i) => String(2009 + i)).join('|')
+const legacyBlogRedirects = [
+  {
+    source: `/:year(${legacyWpYear})/:month(\\d{2})/:day(\\d{2})/:slug*`,
+    destination: '/news-press',
+    permanent: true,
+  },
+  {
+    source: `/:year(${legacyWpYear})/:month(\\d{2})`,
+    destination: '/news-press',
+    permanent: true,
+  },
+  {
+    source: `/:year(${legacyWpYear})`,
+    destination: '/news-press',
+    permanent: true,
+  },
+]
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
@@ -48,12 +78,23 @@ const nextConfig: NextConfig = {
   redirects: async () => {
     const allRedirects = await client.fetch(redirectsQuery)
 
-    const sanitizedRedirects = allRedirects.map((r) => ({
-      ...r,
-      permanent: Boolean(r.permanent),
-    }))
+    // Plain fromPath strings are exact matches in Next redirects (not prefixes).
+    // Filter incomplete docs; coerce permanent to boolean.
+    const sanitizedRedirects = allRedirects
+      .filter(
+        (r): r is {source: string; destination: string; permanent?: boolean} =>
+          typeof r?.source === 'string' &&
+          r.source.startsWith('/') &&
+          typeof r?.destination === 'string' &&
+          r.destination.length > 0,
+      )
+      .map((r) => ({
+        source: r.source,
+        destination: r.destination,
+        permanent: Boolean(r.permanent),
+      }))
 
-    return sanitizedRedirects
+    return [...sanitizedRedirects, ...legacyBlogRedirects]
   },
 }
 

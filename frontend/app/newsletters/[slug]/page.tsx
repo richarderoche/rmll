@@ -97,7 +97,14 @@ export default async function NewsletterSlugRoute(props: PageProps<'/newsletters
             dataAttribute={dataAttribute?.('coverImage')}
           />
           <div className="pt-gut-200 md:pt-section col-span-12 md:col-span-8 lg:col-span-6 lg:col-start-3 max-md:order-last">
-            {title && <h1 className="ts-h2-serif text-balance mb-em">{title}</h1>}
+            {title && (
+              <h1
+                className="ts-h2-serif text-balance mb-em"
+                data-sanity={dataAttribute?.('title')}
+              >
+                {title}
+              </h1>
+            )}
             {bodyContent && (
               <SanityVisualEditingProvider
                 documentId={data?._id ?? null}

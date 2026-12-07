@@ -245,6 +245,9 @@ export type PtNewsletter = Array<
   | ({
       _key: string
     } & PtDivider)
+  | ({
+      _key: string
+    } & Button)
   | {
       children?: Array<{
         marks?: Array<string>
@@ -254,7 +257,7 @@ export type PtNewsletter = Array<
       }>
       style?:
         'normal' | 'h1' | 'h2' | 'h2-serif' | 'h3' | 'h4' | 'p-lg' | 'p-sm' | 'p-xs' | 'h5' | 'h6'
-      listItem?: 'bullet' | 'number'
+      listItem?: 'bullet' | 'number' | 'fancy'
       markDefs?: Array<
         | {
             href?: string
@@ -313,7 +316,7 @@ export type PtBasic = Array<{
     _key: string
   }>
   style?: 'normal' | 'h1' | 'h2' | 'h2-serif' | 'h3' | 'h4' | 'p-lg' | 'p-sm' | 'p-xs' | 'h5' | 'h6'
-  listItem?: 'bullet' | 'number'
+  listItem?: 'bullet' | 'number' | 'fancy'
   markDefs?: Array<
     | {
         href?: string
@@ -737,7 +740,7 @@ export type Button = {
   donateText?: string
   subscribeNote?: Note
   subscribeText?: string
-  style?: 'fill' | 'outline' | 'underline'
+  style?: 'fill' | 'underline'
   width?: 'full' | 'fit'
 }
 
