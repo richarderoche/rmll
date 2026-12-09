@@ -64,7 +64,7 @@ export default function SectionCarousel({
       rootNode: (emblaRoot) => emblaRoot.parentElement,
     }),
     Autoplay({
-      delay: 3000,
+      delay: 3500,
     }),
   ])
 
