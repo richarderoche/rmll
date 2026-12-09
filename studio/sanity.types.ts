@@ -752,7 +752,9 @@ export type Redirect = {
   _rev: string
   deployNote?: Note
   fromPath: string
-  toPath: string
+  destinationType: 'internal' | 'external'
+  to?: HomeReference | PageReference | NewsletterReference
+  toUrl?: string
   permanent?: boolean
 }
 

@@ -47,7 +47,7 @@ export default function SectionCarousel({
 
   const options: EmblaOptionsType = {
     loop: true,
-    align: 'start',
+    align: () => 1,
     inViewThreshold: 1,
     breakpoints: {
       '(prefers-reduced-motion: reduce)': {duration: 0},
