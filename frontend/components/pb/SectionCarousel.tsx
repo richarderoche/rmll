@@ -3,8 +3,10 @@ import {cn} from '@/lib/utils'
 import {PbCarouselSection} from '@/types'
 import {EmblaCarouselType, EmblaOptionsType} from 'embla-carousel'
 import Accessibility from 'embla-carousel-accessibility'
+import Autoplay from 'embla-carousel-autoplay'
 import useEmblaCarousel from 'embla-carousel-react'
-import {useEffect, useState} from 'react'
+import {useIntersectionObserver} from 'hamo'
+import {useEffect, useRef, useState} from 'react'
 import {Image as SanityImageType} from 'sanity'
 import {useAccessibility} from '../events/EventsCarouselAccessibility'
 import {DotButton, useDotButton} from '../events/EventsCarouselDotButton'
@@ -44,6 +46,8 @@ export default function SectionCarousel({
 }) {
   const {slides} = section
   const {path: sectionPath} = useSanityDataAttribute()
+  const [setInViewRef, intersection] = useIntersectionObserver()
+  const hasStartedAutoplay = useRef(false)
 
   const options: EmblaOptionsType = {
     loop: true,
@@ -59,12 +63,21 @@ export default function SectionCarousel({
       announceChanges: true,
       rootNode: (emblaRoot) => emblaRoot.parentElement,
     }),
+    Autoplay({
+      delay: 3000,
+    }),
   ])
 
   const {selectedIndex, scrollSnaps, onDotButtonClick} = useDotButton(emblaApi)
   const slidesInView = useSlidesInView(emblaApi)
 
   useAccessibility(emblaApi)
+
+  useEffect(() => {
+    if (!emblaApi || !intersection?.isIntersecting || hasStartedAutoplay.current) return
+    hasStartedAutoplay.current = true
+    emblaApi.plugins().autoplay?.play()
+  }, [emblaApi, intersection?.isIntersecting])
 
   // Skip if no slides yet
   if (!slides || slides.length === 0) {
@@ -73,7 +86,7 @@ export default function SectionCarousel({
 
   return (
     <SiteWidth className="relative">
-      <div className="embla">
+      <div className="embla" ref={setInViewRef}>
         <div className="embla__viewport" ref={emblaRef}>
           <div className="embla__container flex -ml-gut touch-pan-y touch-pinch-zoom select-none cursor-grab active:cursor-grabbing">
             {slides?.map((slide, index) => (
